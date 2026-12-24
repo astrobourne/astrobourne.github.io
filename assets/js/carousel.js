@@ -1,52 +1,113 @@
-/* Selected papers carousel: arrows, counter and keyboard. Swiping is native scrolling. */
+/* Selected papers carousel: loops endlessly, with arrows, a counter and keyboard control.
+   Swiping is native scrolling. A copy of the last slide sits before the first, and a copy of
+   the first sits after the last. On reaching a copy, it switches to the real slide unseen. */
 document.querySelectorAll('.carousel').forEach(function (carousel) {
 	var track = carousel.querySelector('.carousel-track');
-	var slides = track.children;
-	var prev = carousel.querySelector('.carousel-prev');
-	var next = carousel.querySelector('.carousel-next');
+	var slides = Array.from(track.children);
+	var total = slides.length;
 	var count = carousel.querySelector('.carousel-count');
 	var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-	var index = 0;
+	var slot = 1; /* 1 to total are real slides, 0 and total + 1 are the copies */
 	var moving = null;
+	var resting = null;
+	var touching = false;
+
+	function copy(slide) {
+		var c = slide.cloneNode(true);
+		c.setAttribute('aria-hidden', 'true');
+		c.inert = true;
+		c.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+		return c;
+	}
+
+	track.insertBefore(copy(slides[total - 1]), slides[0]);
+	track.appendChild(copy(slides[0]));
 
 	function show() {
-		count.textContent = (index + 1) + ' of ' + slides.length;
-		prev.disabled = index === 0;
-		next.disabled = index === slides.length - 1;
+		var label = ((slot - 1 + total) % total + 1) + ' of ' + total;
+		if (count.textContent !== label) count.textContent = label;
 	}
 
 	function jump() {
-		track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' });
+		track.scrollTo({ left: slot * track.clientWidth, behavior: 'instant' });
 	}
 
-	function go(i) {
-		index = Math.max(0, Math.min(slides.length - 1, i));
+	/* Swap a copy for the real slide. */
+	function unwrap() {
+		if (slot === 0) slot = total;
+		else if (slot === total + 1) slot = 1;
+		else return;
+		jump();
+	}
+
+	function stop() {
+		cancelAnimationFrame(moving);
+		moving = null;
+		track.style.scrollSnapType = '';
+	}
+
+	function arrive() {
+		stop();
+		jump();
+		unwrap();
+	}
+
+	function go(step) {
+		clearTimeout(resting);
+		if (moving) arrive();
+		unwrap();
+		slot += step;
 		show();
-		clearTimeout(moving);
-		if (calm.matches) { moving = null; jump(); return; }
-		track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
-		/* If the smooth scroll gets interrupted, finish the move. */
-		moving = setTimeout(function () { moving = null; jump(); }, 700);
+		if (calm.matches) { arrive(); return; }
+
+		var from = track.scrollLeft;
+		var start = null;
+		track.style.scrollSnapType = 'none';
+		moving = requestAnimationFrame(function frame(now) {
+			if (start === null) start = now;
+			var t = Math.min(1, (now - start) / 350);
+			var eased = 1 - Math.pow(1 - t, 3);
+			track.scrollLeft = from + (slot * track.clientWidth - from) * eased;
+			if (t < 1) moving = requestAnimationFrame(frame);
+			else arrive();
+		});
 	}
 
-	prev.addEventListener('click', function () { go(index - 1); });
-	next.addEventListener('click', function () { go(index + 1); });
+	function rest() {
+		clearTimeout(resting);
+		resting = setTimeout(function () {
+			if (!touching && !moving) unwrap();
+		}, 150);
+	}
+
+	carousel.querySelector('.carousel-prev').addEventListener('click', function () { go(-1); });
+	carousel.querySelector('.carousel-next').addEventListener('click', function () { go(1); });
 
 	track.addEventListener('keydown', function (e) {
-		if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
-		if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+		if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+		if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
 	});
 
 	/* Keep up with swiping. */
 	track.addEventListener('scroll', function () {
 		if (moving) return;
-		var i = Math.round(track.scrollLeft / track.clientWidth);
-		if (i !== index) { index = i; show(); }
+		slot = Math.round(track.scrollLeft / track.clientWidth);
+		show();
+		rest();
 	}, { passive: true });
 
-	/* A swipe takes over from the arrows. */
-	track.addEventListener('touchstart', function () { clearTimeout(moving); moving = null; }, { passive: true });
+	track.addEventListener('touchstart', function () {
+		touching = true;
+		stop();
+	}, { passive: true });
 
-	window.addEventListener('resize', jump);
+	['touchend', 'touchcancel'].forEach(function (name) {
+		track.addEventListener(name, function () { touching = false; rest(); }, { passive: true });
+	});
+
+	/* Hold the current slide when the width changes. */
+	new ResizeObserver(jump).observe(track);
+
 	show();
+	jump();
 });

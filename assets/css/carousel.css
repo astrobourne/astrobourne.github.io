@@ -1,0 +1,85 @@
+/* Selected papers carousel */
+
+.carousel-track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+.carousel-slide {
+	flex: 0 0 100%;
+	min-width: 0;
+	padding: 0 0.5rem;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
+.carousel-slide figure {
+	margin: 0 0 1.5rem 0;
+}
+
+.carousel-slide img {
+	display: block;
+	width: 100%;
+	height: 24rem;
+	object-fit: contain;
+}
+
+.carousel-slide figcaption {
+	margin-top: 0.75rem;
+	min-height: 1.65em;
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
+.carousel-slide p {
+	margin: 0 auto 0.75rem auto;
+	max-width: 38rem;
+}
+
+.carousel-controls {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	margin: 1rem 0 1.5rem 0;
+}
+
+.carousel-controls button {
+	min-width: 0;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border-radius: 50%;
+	font-size: 1.1rem;
+	letter-spacing: 0;
+	line-height: 1;
+}
+
+.carousel-controls button:disabled {
+	opacity: 0.3;
+}
+
+.carousel-count {
+	min-width: 4rem;
+}
+
+.carousel-credit {
+	font-size: 0.8rem;
+	opacity: 0.75;
+}
+
+@media screen and (max-width: 736px) {
+	.carousel-slide img {
+		height: 13rem;
+	}
+
+	.carousel-slide figcaption {
+		min-height: 5em;
+	}
+}

@@ -11,6 +11,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/carousel.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
@@ -119,56 +120,88 @@
 						<div class="inner">
 							<h2>Selected papers</h2>
 							<p>A few favourites, many of them led by students and postdocs I work with.</p>
-							<div class="items style1 medium onscroll-fade-in">
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Growing black holes in small galaxies</h3>
-									<p>Letting black holes accrete in a more realistic way helps them grow early in dwarf galaxies, and ends up shutting down star formation.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/27601/">Ortame, Bourne et al. 2026</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Jets that make cold gas</h3>
-									<p>Jets heat the gas in clusters, but they can also squeeze some of it until it cools into cold clumps.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/27346/">Sotira, Bourne et al. 2026</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Same jet, different code</h3>
-									<p>We put the same jet model into three simulation codes. The lobes look different, but the overall effect on their surroundings is similar.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/26655/">Maragkakis, Bourne et al. 2026</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Feedback on large scales</h3>
-									<p>A version of FABLE in which jets deposit energy further out, which matches lensing and gas measurements on large scales.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/26080/">Bigwood, Bourne et al. 2025</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Black holes that merge too soon</h3>
-									<p>Simulated black holes often merge well before they should. Correcting for that changes what LISA might see.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/25953/">Buttigieg et al. 2025</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Discs around binaries</h3>
-									<p>How a massive gas disc feeds a pair of black holes, and whether it lines up their spins.</p>
-									<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/11434/">Bourne et al. 2024</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Modelling jets in clusters</h3>
-									<p>A review of a decade of progress in simulating radio jets in galaxy clusters.</p>
-									<p><a target="_blank" rel="noopener" href="https://doi.org/10.3390/galaxies11030073">Bourne &amp; Yang 2023</a></p>
-								</section>
-								<section>
-									<span class="icon solid style2 major fa-book-open"></span>
-									<h3>Jets and cluster weather</h3>
-									<p>Jets heat a cluster fairly gently through weak shocks, and the motion of the gas around them can break up their lobes.</p>
-									<p><a target="_blank" rel="noopener" href="https://doi.org/10.1093/mnras/stab1662">Bourne &amp; Sijacki 2021</a><br><a target="_blank" rel="noopener" href="https://ras.ac.uk/news-and-press/research-highlights/stormy-cluster-weather-could-unleash-black-hole-power-and">RAS press release</a></p>
-								</section>
+							<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Selected papers">
+								<div class="carousel-track" tabindex="0">
+									<article class="carousel-slide" aria-label="1 of 8">
+										<figure>
+											<img src="images/papers/ortame.jpg" width="1481" height="516" loading="lazy" alt="Three panels zooming in on a black hole in a small simulated galaxy" />
+											<figcaption>Zooming in on a simulated dwarf galaxy, from the dark matter around it to the mesh around its black hole. Figure 1 of the paper.</figcaption>
+										</figure>
+										<h3>Growing black holes in small galaxies</h3>
+										<p>Letting black holes accrete in a more realistic way helps them grow early in dwarf galaxies, and ends up shutting down star formation.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/27601/">Ortame, Bourne et al. 2026</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="2 of 8">
+										<figure>
+											<img src="images/papers/sotira.jpg" width="1491" height="429" loading="lazy" alt="Clumps of cooler gas scattered over the glowing centre of a galaxy cluster" />
+											<figcaption>Warm and molecular gas (blue to yellow) over the X-ray glow of the cluster (red), at three different times. Part of figure 1.</figcaption>
+										</figure>
+										<h3>Jets that make cold gas</h3>
+										<p>Jets heat the gas in clusters, but they can also squeeze some of it until it cools into cold clumps.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/27346/">Sotira, Bourne et al. 2026</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="3 of 8">
+										<figure>
+											<img src="images/papers/maragkakis.jpg" width="1332" height="716" loading="lazy" alt="Four glowing jets side by side, each a slightly different shape" />
+											<figcaption>The same jet in three codes, with temperature on top and density below. PLUTO is shown at two resolutions. Part of figure 12.</figcaption>
+										</figure>
+										<h3>Same jet, different code</h3>
+										<p>We put the same jet model into three simulation codes. The lobes look different, but the overall effect on their surroundings is similar.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/26655/">Maragkakis, Bourne et al. 2026</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="4 of 8">
+										<figure>
+											<img src="images/papers/bigwood.jpg" width="1347" height="710" loading="lazy" alt="Two views of the cosmic web, fading from blue to orange" />
+											<figcaption>Gas density blending into temperature, in the original FABLE (left) and in XFABLE (right). Part of figure 2.</figcaption>
+										</figure>
+										<h3>Feedback on large scales</h3>
+										<p>A version of FABLE in which jets deposit energy further out, which matches lensing and gas measurements on large scales.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/26080/">Bigwood, Bourne et al. 2025</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="5 of 8">
+										<figure>
+											<img src="images/papers/buttigieg.jpg" width="1419" height="461" loading="lazy" alt="Three snapshots of two black holes merging in a cloud of gas" />
+											<figcaption>Two black holes (white) merge in the simulation while their host galaxies (cyan) are still apart. Part of figure 5.</figcaption>
+										</figure>
+										<h3>Black holes that merge too soon</h3>
+										<p>Simulated black holes often merge well before they should. Correcting for that changes what LISA might see.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/25953/">Buttigieg et al. 2025</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="6 of 8">
+										<figure>
+											<img src="images/papers/bourne2024.jpg" width="734" height="367" loading="lazy" alt="A swirling disc of gas with two black holes in the middle" />
+											<figcaption>Gas around a pair of black holes, showing the whole disc (left) and a close-up of the gap in the middle (right). Part of figure 2.</figcaption>
+										</figure>
+										<h3>Discs around binaries</h3>
+										<p>How a massive gas disc feeds a pair of black holes, and whether it lines up their spins.</p>
+										<p><a target="_blank" rel="noopener" href="https://uhra.herts.ac.uk/id/eprint/11434/">Bourne et al. 2024</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="7 of 8">
+										<figure>
+											<img src="images/papers/review.jpg" width="1406" height="445" loading="lazy" alt="A four-step drawing of a jet turning into a drifting bubble" />
+											<figcaption>How a jet inflates a lobe, which then rises and breaks up. Figure 1 of the review.</figcaption>
+										</figure>
+										<h3>Modelling jets in clusters</h3>
+										<p>A review of a decade of progress in simulating radio jets in galaxy clusters.</p>
+										<p><a target="_blank" rel="noopener" href="https://doi.org/10.3390/galaxies11030073">Bourne &amp; Yang 2023</a></p>
+									</article>
+									<article class="carousel-slide" aria-label="8 of 8">
+										<figure>
+											<img src="images/papers/bourne2021.jpg" width="1463" height="484" loading="lazy" alt="Green jet lobes bending and breaking apart over time" />
+											<figcaption>The lobes of a powerful jet (green) and cooler gas (red) over about 100 million years. Part of figure 2.</figcaption>
+										</figure>
+										<h3>Jets and cluster weather</h3>
+										<p>Jets heat a cluster fairly gently through weak shocks, and the motion of the gas around them can break up their lobes.</p>
+										<p><a target="_blank" rel="noopener" href="https://doi.org/10.1093/mnras/stab1662">Bourne &amp; Sijacki 2021</a> | <a target="_blank" rel="noopener" href="https://ras.ac.uk/news-and-press/research-highlights/stormy-cluster-weather-could-unleash-black-hole-power-and">RAS press release</a></p>
+									</article>
+								</div>
+								<div class="carousel-controls">
+									<button type="button" class="carousel-prev" aria-label="Previous paper">&larr;</button>
+									<span class="carousel-count" aria-live="polite">1 of 8</span>
+									<button type="button" class="carousel-next" aria-label="Next paper">&rarr;</button>
+								</div>
 							</div>
+							<p class="carousel-credit">Figures are from the papers linked above, some of them cropped, and shared under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 							<ul class="actions special">
 								<li><a target="_blank" rel="noopener" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-3189-1638&amp;sort=date%20desc" class="button">All papers on ADS</a></li>
 							</ul>
@@ -277,6 +310,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script src="assets/js/carousel.js"></script>
 
 	</body>
 </html>

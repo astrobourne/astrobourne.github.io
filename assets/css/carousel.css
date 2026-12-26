@@ -47,6 +47,16 @@
 	max-width: 38rem;
 }
 
+.carousel-slide .paper-title {
+	margin-bottom: 0.25rem;
+	line-height: 1.4;
+}
+
+.carousel-slide .paper-cite {
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
 .carousel-controls {
 	display: flex;
 	align-items: center;

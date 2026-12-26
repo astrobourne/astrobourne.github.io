@@ -8614,3 +8614,24 @@ input, select, textarea {
 			#wrapper.divided > .invert:first-child {
 				box-shadow: none !important;
 			}
+
+/* Research image: always show the whole jet, centred on black */
+	#research .image {
+		background-color: #000000;
+	}
+
+		#research .image img {
+			object-fit: contain;
+			object-position: center;
+		}
+
+/* Away from work photo: keep both faces in the frame */
+	#personal .image img {
+		object-position: 50% 25%;
+	}
+
+	@media screen and (min-width: 737px) {
+		#personal .image {
+			min-height: 36rem;
+		}
+	}

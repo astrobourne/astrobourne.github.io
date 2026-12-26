@@ -7,10 +7,10 @@
 /* Type */
 
 	html {
-		font-size: 18pt;
+		font-size: 13pt;
 
 		@include breakpoint('<=xlarge') {
-			font-size: 14pt;
+			font-size: 12pt;
 		}
 
 		@include breakpoint('<=large') {
